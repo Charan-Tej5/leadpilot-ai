@@ -1,20 +1,21 @@
-LeadPilot — B2B Lead Qualification & GTM Automation
+# LeadPilot — B2B Lead Qualification & GTM Automation
 
 LeadPilot is a FastAPI-based platform that streamlines B2B lead qualification, prioritization, and personalized outbound outreach.
 
 It helps sales teams process company leads, identify prospects matching their Ideal Customer Profile (ICP), rank opportunities, and generate tailored outreach emails.
 
-Features
+## Features
 
-- CSV Lead Ingestion: Import company records, clean data, validate fields, and detect duplicates.
-- ICP-Based Qualification: Evaluate leads against industry, company size, location, and keyword criteria.
-- Lead Prioritization: Assign scores out of 100 and categorize prospects into high, medium, and low priority.
-- Personalized Outreach: Generate company-specific outbound emails using industry and company information.
-- REST API: Expose functionality through FastAPI endpoints.
-- Automated Testing: Validate core API functionality using pytest.
+- **CSV Lead Ingestion**: Import company records, clean data, validate fields, and detect duplicates.
+- **ICP-Based Qualification**: Evaluate leads against industry, company size, location, and keyword criteria.
+- **Lead Prioritization**: Assign scores out of 100 and categorize prospects into high, medium, and low priority.
+- **Personalized Outreach**: Generate company-specific outbound emails using industry and company information.
+- **REST API**: Expose functionality through FastAPI endpoints.
+- **Automated Testing**: Validate core API functionality using pytest.
 
-Architecture
+## Architecture
 
+```mermaid
 flowchart TD
     A["CSV Lead Data"] --> B["FastAPI Lead Ingestion"]
     B --> C["Data Cleaning & Validation"]
@@ -23,8 +24,9 @@ flowchart TD
     E --> F["Lead Prioritization Engine"]
     F --> G["Personalized Outreach Generator"]
     G --> H["Structured API Response"]
+```
 
-Tech Stack
+## Tech Stack
 
 - Python
 - FastAPI
@@ -33,8 +35,9 @@ Tech Stack
 - Pytest
 - HTTPX
 
-Project Structure
+## Project Structure
 
+```text
 leadpilot-ai/
 │
 ├── backend/
@@ -60,54 +63,59 @@ leadpilot-ai/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
-API Endpoints
+## API Endpoints
 
-Method| Endpoint| Description
-GET| "/"| API welcome route
-GET| "/health"| Health check
-POST| "/leads/import"| Import, clean, and deduplicate CSV leads
-POST| "/leads/qualify"| Evaluate leads against an ICP
-POST| "/leads/prioritize"| Score and rank leads
-POST| "/leads/personalize"| Generate personalized outreach emails
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/` | API welcome route |
+| **GET** | `/health` | Health check |
+| **POST** | `/leads/import` | Import, clean, and deduplicate CSV leads |
+| **POST** | `/leads/qualify` | Evaluate leads against an ICP |
+| **POST** | `/leads/prioritize` | Score and rank leads |
+| **POST** | `/leads/personalize` | Generate personalized outreach emails |
 
-Interactive API documentation is available at:
+Interactive API documentation is available at: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-"http://127.0.0.1:8000/docs"
+## Getting Started
 
-Getting Started
-
-1. Clone the repository
-
-git clone YOUR_GITHUB_REPOSITORY_URL
+### 1. Clone the repository
+```bash
+git clone https://github.com/Charan-Tej5/leadpilot-ai.git
 cd leadpilot-ai
+```
 
-2. Create a virtual environment
-
+### 2. Create a virtual environment
+```bash
 python3 -m venv myenv
 source myenv/bin/activate
+```
 
-3. Install dependencies
-
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-4. Start the server
-
+### 4. Start the server
+```bash
 uvicorn backend.main:app --reload
+```
 
-Open "http://127.0.0.1:8000/docs" to explore the API.
+Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to explore the API.
 
-Example API Usage
+## Example API Usage
 
 Make sure the FastAPI server is running before executing these requests.
 
-1. Import leads
-
+### 1. Import leads
+```bash
 curl -X POST "http://127.0.0.1:8000/leads/import" \
   -F "file=@data/sample_leads.csv"
+```
 
-2. Qualify leads
-
+### 2. Qualify leads
+```bash
 curl -X POST "http://127.0.0.1:8000/leads/qualify" \
   -H "Content-Type: application/json" \
   -d '{
@@ -129,9 +137,10 @@ curl -X POST "http://127.0.0.1:8000/leads/qualify" \
       "keywords": ["automation"]
     }
   }'
+```
 
-3. Prioritize leads
-
+### 3. Prioritize leads
+```bash
 curl -X POST "http://127.0.0.1:8000/leads/prioritize" \
   -H "Content-Type: application/json" \
   -d '{
@@ -153,9 +162,10 @@ curl -X POST "http://127.0.0.1:8000/leads/prioritize" \
       "keywords": ["automation"]
     }
   }'
+```
 
-4. Generate personalized outreach
-
+### 4. Generate personalized outreach
+```bash
 curl -X POST "http://127.0.0.1:8000/leads/personalize" \
   -H "Content-Type: application/json" \
   -d '{
@@ -171,17 +181,18 @@ curl -X POST "http://127.0.0.1:8000/leads/personalize" \
     "target_audience": "B2B SaaS founders",
     "tone": "professional"
   }'
+```
 
-Automated Testing
+## Automated Testing
 
-LeadPilot includes automated API tests using pytest and FastAPI TestClient.
+LeadPilot includes automated API tests using `pytest` and FastAPI `TestClient`.
 
 Run the test suite:
-
+```bash
 python -m pytest -v
+```
 
 Current test coverage includes:
-
 - API health checks
 - CSV lead ingestion
 - Invalid file rejection
@@ -189,21 +200,20 @@ Current test coverage includes:
 - Lead prioritization and ranking
 - Personalized outreach generation
 
-Latest test result: 7 tests passed.
+*Latest test result: 7 tests passed.*
 
-Current Scope & Future Improvements
+## Current Scope & Future Improvements
 
 The current implementation uses deterministic, rule-based qualification, scoring, and outreach generation.
 
 Potential future improvements:
-
 - Automated company website enrichment
 - LLM-powered outreach personalization
 - External company data integrations
 - Interactive sales dashboard
 - Automated outreach workflows
 
-Author
+## Author
 
-Charan Tej A
+**Charan Tej A**  
 Computer Science Engineering | AI & Machine Learning
