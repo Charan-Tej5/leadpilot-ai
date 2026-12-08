@@ -1,3 +1,6 @@
+# LeadPilot Architecture
+
+```mermaid
 flowchart TD
     A["CSV Lead Data"] --> B["FastAPI Lead Ingestion"]
     B --> C["Data Cleaning & Validation"]
@@ -6,3 +9,4 @@ flowchart TD
     E --> F["Lead Prioritization Engine"]
     F --> G["Personalized Outreach Generator"]
     G --> H["Structured API Response"]
+```
